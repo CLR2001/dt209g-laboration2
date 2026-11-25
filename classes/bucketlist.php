@@ -3,7 +3,7 @@
     public function __construct(private readonly PDO $db) {}
 
     public function getAll(): array {
-      $stmt = $this->db->prepare('SELECT * FROM bucket_list ORDER BY id DESC');
+      $stmt = $this->db->prepare('SELECT * FROM bucket_list ORDER BY priority DESC, created_at DESC');
       $stmt->execute();
 
       return $stmt->fetchAll();
