@@ -6,4 +6,3 @@
     public int $priority = 1;
     public ?string $createdAt = null;
   }
-?>

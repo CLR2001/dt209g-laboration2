@@ -1,0 +1,44 @@
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100svh;
+  padding: 0 min(4%, 2rem);
+}
+
+header,
+main,
+footer {
+  width: min(100%, 1400px);
+  margin: auto;
+}
+
+header,
+footer {
+  padding: min(5%, 2rem) 0;
+}
+
+main {
+  height: 100%;
+}
+
+.list {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  li {
+    margin: 0;
+  }
+  a {
+    display: flex;
+    box-sizing: border-box;
+    padding: 1rem 2rem;
+    color: inherit;
+    &:hover {
+      color: blue;
+    }
+  }
+}

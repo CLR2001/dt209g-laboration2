@@ -5,7 +5,7 @@ $isLocal = ($_SERVER['SERVER_NAME'] ?? '') === 'localhost';
 if ($isLocal) {
     $dbConfig = [
         'host' => 'localhost',
-        'name' => 'bucketlist',
+        'name' => 'bucket_list',
         'user' => 'root',
         'pass' => '',
     ];

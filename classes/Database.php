@@ -38,4 +38,3 @@
         $this->connection = null;
     }
   }
-?>
