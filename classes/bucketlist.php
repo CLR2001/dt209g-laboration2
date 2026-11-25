@@ -1,8 +1,19 @@
 <?php 
   require_once __DIR__ . '/BucketListItem.php';
+  require_once __DIR__ . '/Database.php';
 
-  class Bucketlist {
-    public function add(BucketListItem $BucketListItem): bool {
+  class BucketList {
+    public function __construct(private readonly mysqli $db) {}
+
+    public function getAll(): array {
+
+    }
+
+    public function add(BucketListItem $item): bool {
+
+      $sql = 'INSERT INTO bucketlist (name, description, priority) VALUES (:name, :description, :priority)';
+
+      
 
       return true;
     }
