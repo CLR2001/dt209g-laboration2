@@ -1,37 +1,41 @@
 <?php
   class Database {
-    private ?mysqli $connection = null;
+    private ?PDO $connection = null;
 
     public function __construct(private readonly array $config) {}
 
-    public function connect(): mysqli 
+    public function connect(): PDO 
     {
       if ($this->connection !== null) {
         return $this->connection;
       }
 
-      $db = new mysqli(
+      $dsn = sprintf(
+        'mysql:host=%s;dbname=%s;charset=utf8mb4',
         $this->config['host'],
-        $this->config['user'],
-        $this->config['pass'],
         $this->config['name']
       );
 
-      if ($db->connect_error) {
-          throw new RuntimeException('Databasanslutningen misslyckades: ' . $db->connect_error);
+      try {
+        $this->connection = new PDO(
+          $dsn,
+          $this->config['user'],
+          $this->config['pass'],
+          [
+              PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+              PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+              PDO::ATTR_EMULATE_PREPARES => false,
+          ]
+        );
+      } catch (PDOException $event) {
+        throw new RuntimeException('Databasanslutningen misslyckades: ' . $event->getMessage(), 0, $event);
       }
-
-      $db->set_charset('utf8mb4');
-      $this->connection = $db;
 
       return $this->connection;
     }
 
     public function disconnect(): void {
-      if ($this->connection !== null) {
-        $this->connection->close();
         $this->connection = null;
-      }
     }
   }
 ?>

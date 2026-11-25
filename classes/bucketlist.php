@@ -3,10 +3,10 @@
   require_once __DIR__ . '/Database.php';
 
   class BucketList {
-    public function __construct(private readonly mysqli $db) {}
+    public function __construct(private readonly PDO $db) {}
 
     public function getAll(): array {
-
+      $sql = 'SELECT * FROM bucket_list';
     }
 
     public function add(BucketListItem $item): bool {
