@@ -7,7 +7,7 @@ body {
 header,
 main,
 footer {
-  width: min(100%, 1400px);
+  width: 100%;
   margin: auto;
   padding: min(4%, 2rem);
 }
@@ -18,8 +18,18 @@ footer {
   background-color: #9b4dca;
 }
 
+.header-content,
+.footer-content {
+  width: min(100%, 1400px);
+  margin: auto;
+}
+
 main {
   height: 100%;
+}
+
+.main-small {
+  max-width: 70ch;
 }
 
 .main-content {
@@ -27,6 +37,15 @@ main {
   flex-direction: column;
   width: min(95%, 1000px);
   margin: 5rem auto;
+}
+
+.main-index {
+  h1 {
+    margin-bottom: 0;
+  }
+  h2 {
+    font-size: 2.5rem;
+  }
 }
 
 .list {
@@ -73,9 +92,60 @@ button {
   gap: 2rem;
 }
 
+.code-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-direction: column;
+}
+
+blockquote.code-quote {
+  width: fit-content;
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  background-color: #263238;
+  color: #e6edf3;
+  border: 1px solid #30363d;
+  border-left: 4px solid #58a6ff;
+  border-radius: 6px;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    monospace;
+  font-size: 1.3rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  tab-size: 2;
+}
+
+.code-quote .kw {
+  color: #ff7b72;
+}
+
+.code-quote .type {
+  color: #79c0ff;
+}
+
+.code-quote .prop {
+  color: #ffa657;
+}
+
+.code-quote .str {
+  color: #a5d6ff;
+}
+
+.code-quote .num {
+  color: #d2a8ff;
+}
+
 @media (min-width: 500px) {
   .list {
     flex-direction: row;
     gap: 0;
+  }
+}
+
+@media (min-width: 700px) {
+  .code-container {
+    flex-direction: row;
   }
 }

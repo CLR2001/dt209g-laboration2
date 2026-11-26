@@ -48,19 +48,21 @@ $listItems = $bucketList->getAll();
 </head>
 <body>
   <header>
-    <nav>
-      <ul class="list">
-        <li>
-          <a href="index.php">Hem</a>
-        </li>
-        <li>
-          <a href="bucketList.php">Bucket List</a>
-        </li>
-        <li>
-          <a href="ai.php">AI</a>
-        </li>
-      </ul>
-    </nav>
+    <div class="header-content">
+      <nav>
+        <ul class="list">
+          <li>
+            <a href="index.php">Hem</a>
+          </li>
+          <li>
+            <a href="bucketList.php">Bucket List</a>
+          </li>
+          <li>
+            <a href="ai.php">AI</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
   </header>
   <main>
     <section class="main-content">
@@ -72,7 +74,7 @@ $listItems = $bucketList->getAll();
             <th>Beskrivning</th>
             <th>Prioritet</th>
             <th>Skapad</th>
-            <th>Ta bort</th>
+            <th>Åtgärd</th>
           </tr>
         </thead>
         <tbody>
@@ -131,11 +133,13 @@ $listItems = $bucketList->getAll();
     </section>
   </main>
   <footer>
-    <ul class="list">
-      <li>Ludvig Rosenqvist</li>
-      <li>2026</li>
-      <li>Laboration 2</li>
-    </ul>
+    <div class="footer-content">
+      <ul class="list">
+        <li>Ludvig Rosenqvist</li>
+        <li>2026</li>
+        <li>Laboration 2</li>
+      </ul>
+    </div>
   </footer>
 </body>
 </html>
