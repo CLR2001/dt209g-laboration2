@@ -137,6 +137,10 @@ blockquote.code-quote {
   color: #d2a8ff;
 }
 
+.warning {
+  color: #dc2626;
+}
+
 @media (min-width: 500px) {
   .list {
     flex-direction: row;

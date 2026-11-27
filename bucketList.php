@@ -7,6 +7,10 @@ require_once __DIR__ . '/config.php';
 
 $database = new Database($dbConfig);
 $bucketList = new BucketList($database->connect());
+$nameValue = '';
+$descriptionValue = '';
+$errorName = '';
+$errorDescription = '';
 
 if (isset($_POST['delete_id'])) {
   $id = filter_input(INPUT_POST, 'delete_id', FILTER_VALIDATE_INT);
@@ -18,22 +22,39 @@ if (isset($_POST['delete_id'])) {
   }
 }
 
+if (isset($_POST['reset'])) {
+  $nameValue = '';
+  $descriptionValue = '';
+}
+
 if (isset($_POST['add-item'])) {
   $name = trim($_POST['name'] ?? '');
   $description = trim($_POST['description'] ?? '');
   $priority = filter_input(INPUT_POST, 'priority', FILTER_VALIDATE_INT) ?: 2;
   $priority = (int) max(1, min(3, $priority));
 
-  if ($name !== '') {
-    $item = new BucketListItem(); 
+  if ($name === '') {
+    $errorName = 'Namn får inte vara tomt!';
+    $nameValue = $name;
+    $descriptionValue = $description;
+  }
+
+  if ($description === '') {
+    $errorDescription = 'Beskrivning får inte vara tomt!';
+    $nameValue = $name;
+    $descriptionValue = $description;
+  }
+
+  if ($name !== '' && $description !== '') {
+    $item = new BucketListItem();
     $item->name = $name;
     $item->description = $description;
     $item->priority = $priority;
     $bucketList->add($item);
-  }
 
-  header('Location: bucketList.php');
-  exit;
+    header('Location: bucketList.php');
+    exit;
+  }
 }
 
 $listItems = $bucketList->getAll();
@@ -110,12 +131,18 @@ $listItems = $bucketList->getAll();
         <form method="POST">
             <div>
               <label for="name">Namn</label>
-              <input type="text" id="name" name="name" required>
+              <input type="text" id="name" name="name" autocomplete="off" value="<?= $nameValue ?>">
+              <?php if ($errorName !== ''): ?>
+                <p class="warning"><?= $errorName ?></p>
+              <?php endif; ?>
             </div>
 
             <div>
               <label for="description">Beskrivning</label>
-              <textarea id="description" name="description" rows="3"></textarea>
+              <textarea id="description" name="description" rows="3"><?= $descriptionValue ?></textarea>
+              <?php if ($errorDescription !== ''): ?>
+                <p class="warning"><?= $errorDescription ?></p>
+              <?php endif; ?>
             </div>
 
             <div>
@@ -129,7 +156,7 @@ $listItems = $bucketList->getAll();
 
             <div class="button-container">
               <button type="submit" name="add-item">Lägg till</button>
-              <button type="reset">Rensa</button>
+              <button type="submit" name="reset">Rensa</button>
             </div>
         </form>
       </section>
